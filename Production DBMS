@@ -1,0 +1,32 @@
+/*This sql code uses mariaDB *\
+CREATE database if not exist production_tracking;
+CREATE TABLE Lot (
+    LotNumber INT PRIMARY KEY autoimpliment,
+    CreateDate DATE not null,
+    CostOfMaterials DECIMALdefault 100(10,2)
+);
+
+CREATE TABLE Production_Units (
+    SerialNumber INT PRIMARY KEY autoimpliment,
+    ExactWeight DECIMAL default100(10,2),
+    ProductType VARCHAR not null(50),
+    ProductDesc VARCHAR not null(100),
+    QualityTest VARCHAR not null(10),
+    LotNumber INT,
+    FOREIGN KEY (LotNumber) REFERENCES Lot(LotNumber)
+);
+
+CREATE TABLE Raw_Materials (
+    MaterialID INT PRIMARY KEY autoimpliment,
+    Type VARCHAR not null(50),
+    UnitCost DECIMAL default100(10,2)
+);
+
+CREATE TABLE Created_From (
+    LotNumber INT,
+    MaterialID INT,
+    Units INT,
+    PRIMARY KEY (LotNumber, MaterialID),
+    FOREIGN KEY (LotNumber) REFERENCES Lot(LotNumber),
+    FOREIGN KEY (MaterialID) REFERENCES Raw_Materials(MaterialID)
+);
